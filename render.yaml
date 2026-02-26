@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: infinity-bot-v4
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node infinity_bot.js
+    envVars:
+      - key: BOT_COUNT
+        value: "1"
+      # Set BOT1_PHONE to your WhatsApp number (with country code, no +)
+      # e.g. 919876543210 for India +91 98765 43210
+      - key: BOT1_PHONE
+        value: ""          # ← Fill this in Render dashboard
+    disk:
+      name: infinity-data
+      mountPath: /opt/render/project/src
+      sizeGB: 1
